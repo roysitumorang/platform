@@ -4,8 +4,6 @@ go 1.27
 
 require (
 	github.com/getsentry/sentry-go v0.50.1
-	github.com/goccy/go-json v0.12.0
-	github.com/goccy/go-reflect v1.2.0
 	github.com/labstack/echo/v5 v5.5.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
