@@ -9,7 +9,7 @@ import (
 
 // CopyStructValue copy identical struct value from source to dest
 // will return error if source and dest is not identical
-func CopyStructValue(source, dest interface{}) error {
+func CopyStructValue(source, dest any) error {
 	if reflect.ValueOf(dest).Kind() != reflect.Ptr {
 		return errors.New("dest should be of pointer type")
 	}

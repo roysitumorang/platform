@@ -5,13 +5,13 @@ import (
 	"net/http"
 	"net/http/httputil"
 
+	"github.com/labstack/echo/v5"
 	"github.com/roysitumorang/platform/panics"
-	"github.com/labstack/echo/v4"
 )
 
 // Capture handle panic on echo handler.
 func Capture(h echo.HandlerFunc) echo.HandlerFunc {
-	return func(c echo.Context) error {
+	return func(c *echo.Context) error {
 		var err error
 		request, err := httputil.DumpRequest(c.Request(), true)
 		defer func() {
@@ -26,7 +26,7 @@ func Capture(h echo.HandlerFunc) echo.HandlerFunc {
 					err = errors.New("unknown error")
 				}
 				panics.PublishError(err, request, true)
-				http.Error(c.Response().Writer, err.Error(), http.StatusInternalServerError)
+				http.Error(c.Response(), err.Error(), http.StatusInternalServerError)
 			}
 		}()
 		return h(c)
