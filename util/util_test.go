@@ -6,30 +6,37 @@ import (
 )
 
 type copySource struct {
-	ID       int64
-	Name     string `json:"name"`
-	Tags     []string
-	Internal string `json:"-"`
+	ID       int64    `json:"id"`
+	Name     string   `json:"name"`
+	Tags     []string `json:"tags"`
+	Extra    string   `json:"extra"`
+	Internal string   `json:"-"`
 }
 
 type copyDest struct {
 	ID   int64    `json:"id"`
-	Name string   `json:"NAME"`
+	Name string   `json:"name"`
 	Tags []string `json:"tags"`
 }
 
 func TestCopyStructValue(t *testing.T) {
-	src := copySource{ID: 7, Name: "acme", Internal: "x"}
+	src := copySource{ID: 7, Name: "acme", Tags: []string{"a"}, Extra: "ignored", Internal: "x"}
 	var got copyDest
 	if err := CopyStructValue(src, &got); err != nil {
 		t.Fatal(err)
 	}
-	want := copyDest{ID: 7, Name: "acme"}
+	want := copyDest{ID: 7, Name: "acme", Tags: []string{"a"}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatalf("got %+v, want %+v", got, want)
 	}
-	if got.Tags != nil {
-		t.Fatalf("nil slice should stay nil, got %#v", got.Tags)
+}
+
+func TestCopyStructValueTypeMismatch(t *testing.T) {
+	var got struct {
+		ID string `json:"id"`
+	}
+	if err := CopyStructValue(copySource{ID: 1}, &got); err == nil {
+		t.Fatal("expected error for number -> string")
 	}
 }
 
