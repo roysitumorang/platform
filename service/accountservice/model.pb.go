@@ -1456,11 +1456,19 @@ type Category struct {
 	UnitOfMeasurements []string               `protobuf:"bytes,7,rep,name=unit_of_measurements,json=unitOfMeasurements,proto3" json:"unit_of_measurements,omitempty"`
 	Specs              []string               `protobuf:"bytes,8,rep,name=specs,proto3" json:"specs,omitempty"`
 	SubCategories      []*Category            `protobuf:"bytes,9,rep,name=sub_categories,json=subCategories,proto3" json:"sub_categories,omitempty"`
-	CategoriesPath     []*Category            `protobuf:"bytes,10,rep,name=categories_path,json=categoriesPath,proto3" json:"categories_path,omitempty"`
-	HasChild           bool                   `protobuf:"varint,11,opt,name=has_child,json=hasChild,proto3" json:"has_child,omitempty"`
-	TotalVendors       int32                  `protobuf:"varint,12,opt,name=total_vendors,json=totalVendors,proto3" json:"total_vendors,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	// Deprecated: a category can have several paths, which this flat list
+	// cannot represent. Use category_paths.
+	//
+	// Deprecated: Marked as deprecated in model.proto.
+	CategoriesPath []*Category `protobuf:"bytes,10,rep,name=categories_path,json=categoriesPath,proto3" json:"categories_path,omitempty"`
+	HasChild       bool        `protobuf:"varint,11,opt,name=has_child,json=hasChild,proto3" json:"has_child,omitempty"`
+	TotalVendors   int32       `protobuf:"varint,12,opt,name=total_vendors,json=totalVendors,proto3" json:"total_vendors,omitempty"`
+	// Every path from a root category down to this category, one entry per path.
+	CategoryPaths []*CategoryPath `protobuf:"bytes,13,rep,name=category_paths,json=categoryPaths,proto3" json:"category_paths,omitempty"`
+	// Full specifications; specs only carries their names.
+	CategorySpecs []*CategorySpec `protobuf:"bytes,14,rep,name=category_specs,json=categorySpecs,proto3" json:"category_specs,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *Category) Reset() {
@@ -1556,6 +1564,7 @@ func (x *Category) GetSubCategories() []*Category {
 	return nil
 }
 
+// Deprecated: Marked as deprecated in model.proto.
 func (x *Category) GetCategoriesPath() []*Category {
 	if x != nil {
 		return x.CategoriesPath
@@ -1575,6 +1584,132 @@ func (x *Category) GetTotalVendors() int32 {
 		return x.TotalVendors
 	}
 	return 0
+}
+
+func (x *Category) GetCategoryPaths() []*CategoryPath {
+	if x != nil {
+		return x.CategoryPaths
+	}
+	return nil
+}
+
+func (x *Category) GetCategorySpecs() []*CategorySpec {
+	if x != nil {
+		return x.CategorySpecs
+	}
+	return nil
+}
+
+type CategorySpec struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            int64                  `protobuf:"varint,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Customizable  bool                   `protobuf:"varint,3,opt,name=customizable,proto3" json:"customizable,omitempty"`
+	Values        []string               `protobuf:"bytes,4,rep,name=values,proto3" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CategorySpec) Reset() {
+	*x = CategorySpec{}
+	mi := &file_model_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CategorySpec) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CategorySpec) ProtoMessage() {}
+
+func (x *CategorySpec) ProtoReflect() protoreflect.Message {
+	mi := &file_model_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CategorySpec.ProtoReflect.Descriptor instead.
+func (*CategorySpec) Descriptor() ([]byte, []int) {
+	return file_model_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *CategorySpec) GetId() int64 {
+	if x != nil {
+		return x.Id
+	}
+	return 0
+}
+
+func (x *CategorySpec) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CategorySpec) GetCustomizable() bool {
+	if x != nil {
+		return x.Customizable
+	}
+	return false
+}
+
+func (x *CategorySpec) GetValues() []string {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+type CategoryPath struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Categories    []*Category            `protobuf:"bytes,1,rep,name=categories,proto3" json:"categories,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CategoryPath) Reset() {
+	*x = CategoryPath{}
+	mi := &file_model_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CategoryPath) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CategoryPath) ProtoMessage() {}
+
+func (x *CategoryPath) ProtoReflect() protoreflect.Message {
+	mi := &file_model_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CategoryPath.ProtoReflect.Descriptor instead.
+func (*CategoryPath) Descriptor() ([]byte, []int) {
+	return file_model_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *CategoryPath) GetCategories() []*Category {
+	if x != nil {
+		return x.Categories
+	}
+	return nil
 }
 
 type Location struct {
@@ -1601,7 +1736,7 @@ type Location struct {
 
 func (x *Location) Reset() {
 	*x = Location{}
-	mi := &file_model_proto_msgTypes[13]
+	mi := &file_model_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1613,7 +1748,7 @@ func (x *Location) String() string {
 func (*Location) ProtoMessage() {}
 
 func (x *Location) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[13]
+	mi := &file_model_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1626,7 +1761,7 @@ func (x *Location) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Location.ProtoReflect.Descriptor instead.
 func (*Location) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{13}
+	return file_model_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *Location) GetId() int64 {
@@ -1751,7 +1886,7 @@ type LocationType struct {
 
 func (x *LocationType) Reset() {
 	*x = LocationType{}
-	mi := &file_model_proto_msgTypes[14]
+	mi := &file_model_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1763,7 +1898,7 @@ func (x *LocationType) String() string {
 func (*LocationType) ProtoMessage() {}
 
 func (x *LocationType) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[14]
+	mi := &file_model_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1776,7 +1911,7 @@ func (x *LocationType) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LocationType.ProtoReflect.Descriptor instead.
 func (*LocationType) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{14}
+	return file_model_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *LocationType) GetId() int64 {
@@ -1804,7 +1939,7 @@ type Area struct {
 
 func (x *Area) Reset() {
 	*x = Area{}
-	mi := &file_model_proto_msgTypes[15]
+	mi := &file_model_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1816,7 +1951,7 @@ func (x *Area) String() string {
 func (*Area) ProtoMessage() {}
 
 func (x *Area) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[15]
+	mi := &file_model_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1829,7 +1964,7 @@ func (x *Area) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Area.ProtoReflect.Descriptor instead.
 func (*Area) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{15}
+	return file_model_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *Area) GetId() int64 {
@@ -1869,7 +2004,7 @@ type Department struct {
 
 func (x *Department) Reset() {
 	*x = Department{}
-	mi := &file_model_proto_msgTypes[16]
+	mi := &file_model_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1881,7 +2016,7 @@ func (x *Department) String() string {
 func (*Department) ProtoMessage() {}
 
 func (x *Department) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[16]
+	mi := &file_model_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1894,7 +2029,7 @@ func (x *Department) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Department.ProtoReflect.Descriptor instead.
 func (*Department) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{16}
+	return file_model_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *Department) GetId() int64 {
@@ -1966,7 +2101,7 @@ type UserWithDepartment struct {
 
 func (x *UserWithDepartment) Reset() {
 	*x = UserWithDepartment{}
-	mi := &file_model_proto_msgTypes[17]
+	mi := &file_model_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1978,7 +2113,7 @@ func (x *UserWithDepartment) String() string {
 func (*UserWithDepartment) ProtoMessage() {}
 
 func (x *UserWithDepartment) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[17]
+	mi := &file_model_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1991,7 +2126,7 @@ func (x *UserWithDepartment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserWithDepartment.ProtoReflect.Descriptor instead.
 func (*UserWithDepartment) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{17}
+	return file_model_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *UserWithDepartment) GetId() int64 {
@@ -2040,7 +2175,7 @@ type Province struct {
 
 func (x *Province) Reset() {
 	*x = Province{}
-	mi := &file_model_proto_msgTypes[18]
+	mi := &file_model_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2052,7 +2187,7 @@ func (x *Province) String() string {
 func (*Province) ProtoMessage() {}
 
 func (x *Province) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[18]
+	mi := &file_model_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2065,7 +2200,7 @@ func (x *Province) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Province.ProtoReflect.Descriptor instead.
 func (*Province) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{18}
+	return file_model_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Province) GetId() int64 {
@@ -2101,7 +2236,7 @@ type City struct {
 
 func (x *City) Reset() {
 	*x = City{}
-	mi := &file_model_proto_msgTypes[19]
+	mi := &file_model_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2113,7 +2248,7 @@ func (x *City) String() string {
 func (*City) ProtoMessage() {}
 
 func (x *City) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[19]
+	mi := &file_model_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2126,7 +2261,7 @@ func (x *City) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use City.ProtoReflect.Descriptor instead.
 func (*City) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{19}
+	return file_model_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *City) GetId() int64 {
@@ -2169,7 +2304,7 @@ type PaymentTermLite struct {
 
 func (x *PaymentTermLite) Reset() {
 	*x = PaymentTermLite{}
-	mi := &file_model_proto_msgTypes[20]
+	mi := &file_model_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2181,7 +2316,7 @@ func (x *PaymentTermLite) String() string {
 func (*PaymentTermLite) ProtoMessage() {}
 
 func (x *PaymentTermLite) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[20]
+	mi := &file_model_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2194,7 +2329,7 @@ func (x *PaymentTermLite) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentTermLite.ProtoReflect.Descriptor instead.
 func (*PaymentTermLite) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{20}
+	return file_model_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PaymentTermLite) GetId() int64 {
@@ -2234,7 +2369,7 @@ type MapPaymentTerms struct {
 
 func (x *MapPaymentTerms) Reset() {
 	*x = MapPaymentTerms{}
-	mi := &file_model_proto_msgTypes[21]
+	mi := &file_model_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2246,7 +2381,7 @@ func (x *MapPaymentTerms) String() string {
 func (*MapPaymentTerms) ProtoMessage() {}
 
 func (x *MapPaymentTerms) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[21]
+	mi := &file_model_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2259,7 +2394,7 @@ func (x *MapPaymentTerms) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MapPaymentTerms.ProtoReflect.Descriptor instead.
 func (*MapPaymentTerms) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{21}
+	return file_model_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *MapPaymentTerms) GetPaymentTerms() map[int64]*PaymentTermLite {
@@ -2304,7 +2439,7 @@ type User struct {
 
 func (x *User) Reset() {
 	*x = User{}
-	mi := &file_model_proto_msgTypes[22]
+	mi := &file_model_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2316,7 +2451,7 @@ func (x *User) String() string {
 func (*User) ProtoMessage() {}
 
 func (x *User) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[22]
+	mi := &file_model_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2329,7 +2464,7 @@ func (x *User) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use User.ProtoReflect.Descriptor instead.
 func (*User) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{22}
+	return file_model_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *User) GetId() int64 {
@@ -2531,7 +2666,7 @@ type UserDepartment struct {
 
 func (x *UserDepartment) Reset() {
 	*x = UserDepartment{}
-	mi := &file_model_proto_msgTypes[23]
+	mi := &file_model_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2543,7 +2678,7 @@ func (x *UserDepartment) String() string {
 func (*UserDepartment) ProtoMessage() {}
 
 func (x *UserDepartment) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[23]
+	mi := &file_model_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2556,7 +2691,7 @@ func (x *UserDepartment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserDepartment.ProtoReflect.Descriptor instead.
 func (*UserDepartment) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{23}
+	return file_model_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *UserDepartment) GetId() int64 {
@@ -2582,7 +2717,7 @@ type PaymentTermIntegrationCustomData struct {
 
 func (x *PaymentTermIntegrationCustomData) Reset() {
 	*x = PaymentTermIntegrationCustomData{}
-	mi := &file_model_proto_msgTypes[24]
+	mi := &file_model_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2594,7 +2729,7 @@ func (x *PaymentTermIntegrationCustomData) String() string {
 func (*PaymentTermIntegrationCustomData) ProtoMessage() {}
 
 func (x *PaymentTermIntegrationCustomData) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[24]
+	mi := &file_model_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2607,7 +2742,7 @@ func (x *PaymentTermIntegrationCustomData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PaymentTermIntegrationCustomData.ProtoReflect.Descriptor instead.
 func (*PaymentTermIntegrationCustomData) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{24}
+	return file_model_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PaymentTermIntegrationCustomData) GetErpId() string {
@@ -2626,7 +2761,7 @@ type UserIntegrationCustomData struct {
 
 func (x *UserIntegrationCustomData) Reset() {
 	*x = UserIntegrationCustomData{}
-	mi := &file_model_proto_msgTypes[25]
+	mi := &file_model_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2638,7 +2773,7 @@ func (x *UserIntegrationCustomData) String() string {
 func (*UserIntegrationCustomData) ProtoMessage() {}
 
 func (x *UserIntegrationCustomData) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[25]
+	mi := &file_model_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2651,7 +2786,7 @@ func (x *UserIntegrationCustomData) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserIntegrationCustomData.ProtoReflect.Descriptor instead.
 func (*UserIntegrationCustomData) Descriptor() ([]byte, []int) {
-	return file_model_proto_rawDescGZIP(), []int{25}
+	return file_model_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *UserIntegrationCustomData) GetIsSadiaAdmin() bool {
@@ -2671,7 +2806,7 @@ type ProductCategory_Categorization struct {
 
 func (x *ProductCategory_Categorization) Reset() {
 	*x = ProductCategory_Categorization{}
-	mi := &file_model_proto_msgTypes[30]
+	mi := &file_model_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2683,7 +2818,7 @@ func (x *ProductCategory_Categorization) String() string {
 func (*ProductCategory_Categorization) ProtoMessage() {}
 
 func (x *ProductCategory_Categorization) ProtoReflect() protoreflect.Message {
-	mi := &file_model_proto_msgTypes[30]
+	mi := &file_model_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2887,7 +3022,7 @@ const file_model_proto_rawDesc = "" +
 	" \x01(\tR\rskdpExpiredAt\x12\x1f\n" +
 	"\x03tdp\x18\v \x01(\v2\r.service.FileR\x03tdp\x12$\n" +
 	"\x0etdp_expired_at\x18\f \x01(\tR\ftdpExpiredAt\x12#\n" +
-	"\x05sppkp\x18\r \x01(\v2\r.service.FileR\x05sppkp\"\xbc\x03\n" +
+	"\x05sppkp\x18\r \x01(\v2\r.service.FileR\x05sppkp\"\xbc\x04\n" +
 	"\bCategory\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1b\n" +
 	"\tparent_id\x18\x02 \x01(\x03R\bparentId\x12\x12\n" +
@@ -2898,11 +3033,22 @@ const file_model_proto_rawDesc = "" +
 	"coverPhoto\x120\n" +
 	"\x14unit_of_measurements\x18\a \x03(\tR\x12unitOfMeasurements\x12\x14\n" +
 	"\x05specs\x18\b \x03(\tR\x05specs\x128\n" +
-	"\x0esub_categories\x18\t \x03(\v2\x11.service.CategoryR\rsubCategories\x12:\n" +
+	"\x0esub_categories\x18\t \x03(\v2\x11.service.CategoryR\rsubCategories\x12>\n" +
 	"\x0fcategories_path\x18\n" +
-	" \x03(\v2\x11.service.CategoryR\x0ecategoriesPath\x12\x1b\n" +
+	" \x03(\v2\x11.service.CategoryB\x02\x18\x01R\x0ecategoriesPath\x12\x1b\n" +
 	"\thas_child\x18\v \x01(\bR\bhasChild\x12#\n" +
-	"\rtotal_vendors\x18\f \x01(\x05R\ftotalVendors\"\xb5\x04\n" +
+	"\rtotal_vendors\x18\f \x01(\x05R\ftotalVendors\x12<\n" +
+	"\x0ecategory_paths\x18\r \x03(\v2\x15.service.CategoryPathR\rcategoryPaths\x12<\n" +
+	"\x0ecategory_specs\x18\x0e \x03(\v2\x15.service.CategorySpecR\rcategorySpecs\"n\n" +
+	"\fCategorySpec\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\"\n" +
+	"\fcustomizable\x18\x03 \x01(\bR\fcustomizable\x12\x16\n" +
+	"\x06values\x18\x04 \x03(\tR\x06values\"A\n" +
+	"\fCategoryPath\x121\n" +
+	"\n" +
+	"categories\x18\x01 \x03(\v2\x11.service.CategoryR\n" +
+	"categories\"\xb5\x04\n" +
 	"\bLocation\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12*\n" +
 	"\acompany\x18\x02 \x01(\v2\x10.service.CompanyR\acompany\x12\x14\n" +
@@ -3021,7 +3167,7 @@ func file_model_proto_rawDescGZIP() []byte {
 	return file_model_proto_rawDescData
 }
 
-var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
+var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 35)
 var file_model_proto_goTypes = []any{
 	(*Status)(nil),                           // 0: service.Status
 	(*File)(nil),                             // 1: service.File
@@ -3036,39 +3182,41 @@ var file_model_proto_goTypes = []any{
 	(*LegalDocument)(nil),                    // 10: service.LegalDocument
 	(*CompanyDocument)(nil),                  // 11: service.CompanyDocument
 	(*Category)(nil),                         // 12: service.Category
-	(*Location)(nil),                         // 13: service.Location
-	(*LocationType)(nil),                     // 14: service.LocationType
-	(*Area)(nil),                             // 15: service.Area
-	(*Department)(nil),                       // 16: service.Department
-	(*UserWithDepartment)(nil),               // 17: service.UserWithDepartment
-	(*Province)(nil),                         // 18: service.Province
-	(*City)(nil),                             // 19: service.City
-	(*PaymentTermLite)(nil),                  // 20: service.PaymentTermLite
-	(*MapPaymentTerms)(nil),                  // 21: service.MapPaymentTerms
-	(*User)(nil),                             // 22: service.User
-	(*UserDepartment)(nil),                   // 23: service.UserDepartment
-	(*PaymentTermIntegrationCustomData)(nil), // 24: service.PaymentTermIntegrationCustomData
-	(*UserIntegrationCustomData)(nil),        // 25: service.UserIntegrationCustomData
-	nil,                                      // 26: service.Industry.AssignedCategoryIdsEntry
-	nil,                                      // 27: service.Company.FeaturesEntry
-	nil,                                      // 28: service.Company.RegionIdsEntry
-	nil,                                      // 29: service.Company.ProvinceIdsEntry
-	(*ProductCategory_Categorization)(nil),   // 30: service.ProductCategory.Categorization
-	nil,                                      // 31: service.ProductCategory.CategoryTcEntry
-	nil,                                      // 32: service.MapPaymentTerms.PaymentTermsEntry
-	(*anypb.Any)(nil),                        // 33: google.protobuf.Any
-	(*timestamppb.Timestamp)(nil),            // 34: google.protobuf.Timestamp
+	(*CategorySpec)(nil),                     // 13: service.CategorySpec
+	(*CategoryPath)(nil),                     // 14: service.CategoryPath
+	(*Location)(nil),                         // 15: service.Location
+	(*LocationType)(nil),                     // 16: service.LocationType
+	(*Area)(nil),                             // 17: service.Area
+	(*Department)(nil),                       // 18: service.Department
+	(*UserWithDepartment)(nil),               // 19: service.UserWithDepartment
+	(*Province)(nil),                         // 20: service.Province
+	(*City)(nil),                             // 21: service.City
+	(*PaymentTermLite)(nil),                  // 22: service.PaymentTermLite
+	(*MapPaymentTerms)(nil),                  // 23: service.MapPaymentTerms
+	(*User)(nil),                             // 24: service.User
+	(*UserDepartment)(nil),                   // 25: service.UserDepartment
+	(*PaymentTermIntegrationCustomData)(nil), // 26: service.PaymentTermIntegrationCustomData
+	(*UserIntegrationCustomData)(nil),        // 27: service.UserIntegrationCustomData
+	nil,                                      // 28: service.Industry.AssignedCategoryIdsEntry
+	nil,                                      // 29: service.Company.FeaturesEntry
+	nil,                                      // 30: service.Company.RegionIdsEntry
+	nil,                                      // 31: service.Company.ProvinceIdsEntry
+	(*ProductCategory_Categorization)(nil),   // 32: service.ProductCategory.Categorization
+	nil,                                      // 33: service.ProductCategory.CategoryTcEntry
+	nil,                                      // 34: service.MapPaymentTerms.PaymentTermsEntry
+	(*anypb.Any)(nil),                        // 35: google.protobuf.Any
+	(*timestamppb.Timestamp)(nil),            // 36: google.protobuf.Timestamp
 }
 var file_model_proto_depIdxs = []int32{
-	33, // 0: service.Status.details:type_name -> google.protobuf.Any
-	26, // 1: service.Industry.assigned_category_ids:type_name -> service.Industry.AssignedCategoryIdsEntry
+	35, // 0: service.Status.details:type_name -> google.protobuf.Any
+	28, // 1: service.Industry.assigned_category_ids:type_name -> service.Industry.AssignedCategoryIdsEntry
 	12, // 2: service.Industry.assigned_categories:type_name -> service.Category
 	12, // 3: service.Industry.general_categories:type_name -> service.Category
 	12, // 4: service.Industry.unassigned_categories:type_name -> service.Category
 	5,  // 5: service.CompanyInviter.company:type_name -> service.CompanyParent
-	18, // 6: service.Region.provinces:type_name -> service.Province
+	20, // 6: service.Region.provinces:type_name -> service.Province
 	7,  // 7: service.Company.parent:type_name -> service.Company
-	22, // 8: service.Company.verifier:type_name -> service.User
+	24, // 8: service.Company.verifier:type_name -> service.User
 	9,  // 9: service.Company.product_categories:type_name -> service.ProductCategory
 	11, // 10: service.Company.documents:type_name -> service.CompanyDocument
 	10, // 11: service.Company.legal_doc:type_name -> service.LegalDocument
@@ -3077,14 +3225,14 @@ var file_model_proto_depIdxs = []int32{
 	7,  // 14: service.Company.subsidiaries:type_name -> service.Company
 	2,  // 15: service.Company.industry:type_name -> service.Industry
 	4,  // 16: service.Company.inviter:type_name -> service.CompanyInviter
-	27, // 17: service.Company.features:type_name -> service.Company.FeaturesEntry
-	28, // 18: service.Company.region_ids:type_name -> service.Company.RegionIdsEntry
-	29, // 19: service.Company.province_ids:type_name -> service.Company.ProvinceIdsEntry
+	29, // 17: service.Company.features:type_name -> service.Company.FeaturesEntry
+	30, // 18: service.Company.region_ids:type_name -> service.Company.RegionIdsEntry
+	31, // 19: service.Company.province_ids:type_name -> service.Company.ProvinceIdsEntry
 	6,  // 20: service.Company.served_areas:type_name -> service.Region
-	30, // 21: service.ProductCategory.categorizations:type_name -> service.ProductCategory.Categorization
+	32, // 21: service.ProductCategory.categorizations:type_name -> service.ProductCategory.Categorization
 	6,  // 22: service.ProductCategory.served_areas:type_name -> service.Region
-	31, // 23: service.ProductCategory.category_tc:type_name -> service.ProductCategory.CategoryTcEntry
-	34, // 24: service.ProductCategory.latest_tc_sent_at:type_name -> google.protobuf.Timestamp
+	33, // 23: service.ProductCategory.category_tc:type_name -> service.ProductCategory.CategoryTcEntry
+	36, // 24: service.ProductCategory.latest_tc_sent_at:type_name -> google.protobuf.Timestamp
 	1,  // 25: service.CompanyDocument.company_profiles:type_name -> service.File
 	1,  // 26: service.CompanyDocument.deed_of_establishment:type_name -> service.File
 	1,  // 27: service.CompanyDocument.logo:type_name -> service.File
@@ -3099,24 +3247,27 @@ var file_model_proto_depIdxs = []int32{
 	1,  // 36: service.Category.cover_photo:type_name -> service.File
 	12, // 37: service.Category.sub_categories:type_name -> service.Category
 	12, // 38: service.Category.categories_path:type_name -> service.Category
-	7,  // 39: service.Location.company:type_name -> service.Company
-	14, // 40: service.Location.location_type:type_name -> service.LocationType
-	15, // 41: service.Location.subdistrict:type_name -> service.Area
-	19, // 42: service.Location.city:type_name -> service.City
-	18, // 43: service.Location.province:type_name -> service.Province
-	17, // 44: service.Department.user:type_name -> service.UserWithDepartment
-	17, // 45: service.Department.users:type_name -> service.UserWithDepartment
-	24, // 46: service.PaymentTermLite.integration_custom_data:type_name -> service.PaymentTermIntegrationCustomData
-	32, // 47: service.MapPaymentTerms.payment_terms:type_name -> service.MapPaymentTerms.PaymentTermsEntry
-	7,  // 48: service.User.company:type_name -> service.Company
-	23, // 49: service.User.departments:type_name -> service.UserDepartment
-	25, // 50: service.User.integration_custom_data:type_name -> service.UserIntegrationCustomData
-	20, // 51: service.MapPaymentTerms.PaymentTermsEntry.value:type_name -> service.PaymentTermLite
-	52, // [52:52] is the sub-list for method output_type
-	52, // [52:52] is the sub-list for method input_type
-	52, // [52:52] is the sub-list for extension type_name
-	52, // [52:52] is the sub-list for extension extendee
-	0,  // [0:52] is the sub-list for field type_name
+	14, // 39: service.Category.category_paths:type_name -> service.CategoryPath
+	13, // 40: service.Category.category_specs:type_name -> service.CategorySpec
+	12, // 41: service.CategoryPath.categories:type_name -> service.Category
+	7,  // 42: service.Location.company:type_name -> service.Company
+	16, // 43: service.Location.location_type:type_name -> service.LocationType
+	17, // 44: service.Location.subdistrict:type_name -> service.Area
+	21, // 45: service.Location.city:type_name -> service.City
+	20, // 46: service.Location.province:type_name -> service.Province
+	19, // 47: service.Department.user:type_name -> service.UserWithDepartment
+	19, // 48: service.Department.users:type_name -> service.UserWithDepartment
+	26, // 49: service.PaymentTermLite.integration_custom_data:type_name -> service.PaymentTermIntegrationCustomData
+	34, // 50: service.MapPaymentTerms.payment_terms:type_name -> service.MapPaymentTerms.PaymentTermsEntry
+	7,  // 51: service.User.company:type_name -> service.Company
+	25, // 52: service.User.departments:type_name -> service.UserDepartment
+	27, // 53: service.User.integration_custom_data:type_name -> service.UserIntegrationCustomData
+	22, // 54: service.MapPaymentTerms.PaymentTermsEntry.value:type_name -> service.PaymentTermLite
+	55, // [55:55] is the sub-list for method output_type
+	55, // [55:55] is the sub-list for method input_type
+	55, // [55:55] is the sub-list for extension type_name
+	55, // [55:55] is the sub-list for extension extendee
+	0,  // [0:55] is the sub-list for field type_name
 }
 
 func init() { file_model_proto_init() }
@@ -3130,7 +3281,7 @@ func file_model_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_model_proto_rawDesc), len(file_model_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   33,
+			NumMessages:   35,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
