@@ -1,26 +1,19 @@
 module github.com/roysitumorang/platform
 
-go 1.21
+go 1.27
 
 require (
-	github.com/getsentry/sentry-go v0.26.0
-	github.com/goccy/go-json v0.10.2
+	github.com/getsentry/sentry-go v0.50.1
+	github.com/goccy/go-json v0.12.0
 	github.com/goccy/go-reflect v1.2.0
-	github.com/golang/protobuf v1.5.3
-	github.com/labstack/echo/v4 v4.11.4
-	google.golang.org/grpc v1.60.1
+	github.com/labstack/echo/v5 v5.5.0
+	google.golang.org/grpc v1.86.0
+	google.golang.org/protobuf v1.36.12
 )
 
 require (
-	github.com/labstack/gommon v0.4.2 // indirect
-	github.com/mattn/go-colorable v0.1.13 // indirect
-	github.com/mattn/go-isatty v0.0.20 // indirect
-	github.com/valyala/bytebufferpool v1.0.0 // indirect
-	github.com/valyala/fasttemplate v1.2.2 // indirect
-	golang.org/x/crypto v0.18.0 // indirect
-	golang.org/x/net v0.20.0 // indirect
-	golang.org/x/sys v0.16.0 // indirect
-	golang.org/x/text v0.14.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20240116215550-a9fa1716bcac // indirect
-	google.golang.org/protobuf v1.32.0 // indirect
+	golang.org/x/net v0.65.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261214173527-5f09e1c32006 // indirect
 )
