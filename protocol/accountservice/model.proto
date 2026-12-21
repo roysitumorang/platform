@@ -203,6 +203,15 @@ message Category{
   int32 total_vendors = 12;
   // Every path from a root category down to this category, one entry per path.
   repeated CategoryPath category_paths = 13;
+  // Full specifications; specs only carries their names.
+  repeated CategorySpec category_specs = 14;
+}
+
+message CategorySpec{
+  int64 id = 1;
+  string name = 2;
+  bool customizable = 3;
+  repeated string values = 4;
 }
 
 message CategoryPath{
