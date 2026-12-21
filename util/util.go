@@ -1,17 +1,22 @@
 package util
 
 import (
-	jsonv1 "encoding/json"
+	"encoding/json/jsontext"
 	"encoding/json/v2"
 	"errors"
 	"reflect"
 )
 
-// copyOptions gives encoding/json/v2 the encoding/json v1 semantics
-// (case-insensitive names, legacy omitempty, nil slices/maps as null,
-// time.Duration as a number, ...) that CopyStructValue has always relied
-// on when copying between structs that only share JSON field names.
-var copyOptions = jsonv1.DefaultOptionsV1()
+// copyOptions make CopyStructValue match the encoding/json v1 behaviour it
+// has always relied on when copying between structs (e.g. models into
+// protobuf messages) that only share JSON field names.
+var copyOptions = json.JoinOptions(
+	json.FormatNilSliceAsNull(true),
+	json.FormatNilMapAsNull(true),
+	json.MatchCaseInsensitiveNames(true),
+	jsontext.AllowDuplicateNames(true),
+	jsontext.AllowInvalidUTF8(true),
+)
 
 // CopyStructValue copy identical struct value from source to dest
 // will return error if source and dest is not identical
