@@ -50,16 +50,7 @@ func SetOptions(o *Options) {
 
 // Capture will publish any errors
 func Capture(err string, message ...string) {
-	var tmp string
-	for i, val := range message {
-		if i == 0 {
-			tmp += val
-		} else {
-			tmp += fmt.Sprintf("\n\n%s", val)
-		}
-	}
-
-	PublishError(errors.New(err), []byte(tmp), true)
+	PublishError(errors.New(err), []byte(strings.Join(message, "\n\n")), true)
 }
 
 // CaptureBadDeployment will listen to SIGCHLD signal, and send notification when it's receive one.
@@ -80,24 +71,22 @@ func CaptureBadDeployment() {
 // PublishError to publish any kind of error to published channel
 func PublishError(errs error, reqBody []byte, withStackTrace bool) {
 	var (
-		text       string
-		snip       string
-		buffer     bytes.Buffer
-		errorStack = debug.Stack()
+		snip   string
+		buffer bytes.Buffer
 	)
-	buffer.WriteString(fmt.Sprintf(`[%s] *%s*`, env, errs.Error()))
+	fmt.Fprintf(&buffer, `[%s] *%s*`, env, errs.Error())
 	if len(tagString) > 0 {
-		buffer.WriteString(" | " + tagString)
+		fmt.Fprintf(&buffer, " | %s", tagString)
 	}
 	if customMessage != "" {
-		buffer.WriteString("\n" + customMessage + "\n")
+		fmt.Fprintf(&buffer, "\n%s\n", customMessage)
 	}
 	if reqBody != nil {
-		buffer.WriteString(fmt.Sprintf(" ```%s``` ", string(reqBody)))
+		fmt.Fprintf(&buffer, " ```%s``` ", reqBody)
 	}
-	text = buffer.String()
-	if errorStack != nil && withStackTrace {
-		snip = fmt.Sprintf("```\n%s```", string(errorStack))
+	text := buffer.String()
+	if withStackTrace {
+		snip = fmt.Sprintf("```\n%s```", debug.Stack())
 	}
 	// Delegate to all registered publisher
 	for _, p := range pubs {

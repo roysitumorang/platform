@@ -20,8 +20,13 @@ func Publisher(dsn string) panics.PublishFunc {
 			event := sentry.NewEvent()
 			event.Message = errs.Error()
 			event.Exception = append(event.Exception, excep)
-			event.Extra["env"] = env
-			event.Extra["error"] = errs.Error()
+			event.Environment = env
+			event.Contexts = map[string]sentry.Context{
+				"panic": {
+					"env":   env,
+					"error": errs.Error(),
+				},
+			}
 			sentry.CaptureEvent(event)
 		}()
 	}
