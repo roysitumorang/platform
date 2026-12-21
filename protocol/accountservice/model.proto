@@ -1,0 +1,318 @@
+// This file only general and commonly used Messages and SHOULD NOT contains
+// service or business-specific Messages.
+//
+// Please follow Google Style Guide for protocol buffer if you want to edit
+// this file. Visit https://developers.google.com/protocol-buffers/docs/style
+// for further information.
+
+syntax = "proto3";
+
+package service;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "./service/accountservice";
+
+// Status for response
+message Status {
+  // A simple error code that can be easily handled by the client. The
+  // actual error code is defined by `google.rpc.Code`.
+  int32 code = 1;
+
+  // A developer-facing human-readable error message in English. It should
+  // both explain the error and offer an actionable resolution to it.
+  string message = 2;
+
+  // Additional error information that the client code can use to handle
+  // the error, such as retry delay or a help link.
+  repeated google.protobuf.Any details = 3;
+}
+
+message File{
+  string url = 1;
+  string key = 2;
+}
+
+message Industry{
+  int64 id = 1;
+  string name = 2;
+  string translation = 3;
+  string created_at = 4;
+  string updated_at = 5;
+  map<int64,int32> assigned_category_ids = 6;
+  repeated Category assigned_categories = 7;
+  repeated Category general_categories = 8;
+  repeated Category unassigned_categories = 9;
+}
+
+message Contact{
+  int64 id = 1;
+  string email = 2;
+  string first_name = 3;
+  string last_name = 4;
+  string phone_country_code = 5;
+  string phone_number = 6;
+}
+
+message CompanyInviter{
+  int64 id = 1;
+  int32 type = 2;
+  CompanyParent company = 3;
+}
+
+message CompanyParent{
+  int64 id = 1;
+  string name = 2;
+}
+
+message Region{
+  int64 id = 1;
+  string name = 2;
+  repeated Province provinces = 3;
+}
+
+message Company{
+  int64 id = 1;
+  Company parent = 2;
+  string entity_type = 3;
+  string name = 4;
+  string slug = 5;
+  string slug_updated_at = 6;
+  string description = 7;
+  string address = 8;
+  string phone = 9;
+  string website = 10;
+  string created_at = 11;
+  bool verified = 12;
+  string verified_at = 13;
+  string verified_expired_at = 14;
+  User verifier = 15;
+  string establishment_year = 16;
+  string company_type = 17;
+  string company_size = 18;
+  int32 role = 19;
+  int32 subscription_plan = 20;
+  repeated ProductCategory product_categories = 21;
+  CompanyDocument documents = 22;
+  LegalDocument legal_doc = 23;
+  repeated int64 allowed_category_ids = 24;
+  BuyerInfo buyer_info = 25;
+  string discarded_at = 26;
+  string invitation_accepted_at = 27;
+  int32 total_locations = 28;
+  Contact contact = 29;
+  repeated Company subsidiaries = 30;
+  bool need_onboarding = 31;
+  string internal_id = 32;
+  string deactivated_at = 33;
+  int64 deactivator_id = 34;
+  string last_active_at = 35;
+  int32 membership_plan = 36;
+  string start_membership = 37;
+  string end_membership = 38;
+  string phone_country_code = 39;
+  string npwp = 40;
+  Industry industry = 41;
+  CompanyInviter inviter = 42;
+  bool trial = 43;
+  string start_trial_date = 44;
+  string end_trial_date = 45;
+  string start_billing_date = 46;
+  int32 member_plan = 47;
+  int32 payment_plan = 48;
+  map<int64,string> features = 49;
+  map<int64,int32> region_ids = 50;
+  map<int64,int32> province_ids = 51;
+  repeated Region served_areas = 52;
+  bool new_vendor = 53;
+}
+
+message BuyerInfo{
+  string hectarage = 1;
+  string no_of_mills = 2;
+  string production_capacity = 3;
+  string annual_ffb_production = 4;
+  string annual_cpo_production = 5;
+}
+
+message ProductCategory{
+  message Categorization{
+    repeated int64 parent_categories = 1;
+    repeated int64 selected_categories = 2;
+  }
+
+  string object_id = 1;
+  string name = 2;
+  string slug = 3;
+  string entity_type = 4;
+  string description = 5;
+  int32 role = 6;
+  float rating = 7;
+  int64 parent_id = 8;
+  repeated Categorization categorizations = 9;
+  repeated string email = 10;
+  int32 subscription_plan = 11;
+  repeated int64 region_ids = 12;
+  repeated int64 province_ids = 13;
+  repeated Region served_areas = 14;
+  bool verified = 15;
+  string join_date = 16;
+  int32 tc = 17;
+  string logo = 18;
+  bool new_vendor = 19;
+  map<string,int32> category_tc = 20;
+  google.protobuf.Timestamp latest_tc_sent_at = 21;
+}
+
+message LegalDocument{
+  int32 submitted = 1;
+  int32 required = 2;
+}
+
+message CompanyDocument{
+  repeated File company_profiles = 1;
+  File deed_of_establishment = 2;
+  File logo = 3;
+  File nib = 4;
+  File npwp = 5;
+  File pkp = 6;
+  File siup = 7;
+  string siup_expired_at = 8;
+  File skdp = 9;
+  string skdp_expired_at = 10;
+  File tdp = 11;
+  string tdp_expired_at = 12;
+  File sppkp = 13;
+}
+
+message Category{
+  int64 id = 1;
+  int64 parent_id = 2;
+  string name = 3;
+  string slug = 4;
+  File thumbnail = 5;
+  File cover_photo = 6;
+  repeated string unit_of_measurements = 7;
+  repeated string specs = 8;
+  repeated Category sub_categories = 9;
+  repeated Category categories_path = 10;
+  bool has_child = 11;
+  int32 total_vendors = 12;
+}
+
+message Location{
+  int64 id = 1;
+  Company company = 2;
+  string label = 3;
+  LocationType location_type = 4;
+  string category = 5;
+  string address_line_1 = 6;
+  string address_line_2 = 7;
+  Area subdistrict = 8;
+  City city = 9;
+  Province province = 10;
+  string postcode = 11;
+  string longitude = 12;
+  string latitude = 13;
+  string notes = 14;
+  string internal_id = 15;
+  bool main_location = 16;
+}
+
+message LocationType{
+  int64 id = 1;
+  string name = 2;
+}
+
+message Area{
+  int64 id = 1;
+  string name = 2;
+  string code = 3;
+}
+
+message Department{
+  int64 id = 1;
+  int64 company_id = 2;
+  string name = 3;
+  UserWithDepartment user = 4;
+  string user_type = 5;
+  string created_at = 6;
+  string updated_at = 7;
+  repeated UserWithDepartment users = 8;
+}
+
+message UserWithDepartment{
+  int64 id = 1;
+  string email = 2;
+  string first_name = 3;
+  string last_name = 4;
+  int32 user_level = 5;
+}
+
+message Province{
+  int64 id = 1;
+  string name = 2;
+  string code = 3;
+}
+
+message City{
+  int64 id = 1;
+  string name = 2;
+  string category = 3;
+  string code = 4;
+}
+
+message PaymentTermLite{
+  int64 id = 1;
+  string terms = 2;
+  int32 status = 3;
+  PaymentTermIntegrationCustomData integration_custom_data = 4;
+}
+
+message MapPaymentTerms{
+  map<int64,PaymentTermLite> payment_terms =1;
+}
+
+message User{
+  int64 id = 1;
+  string email = 2;
+  bool confirmed = 3;
+  string unconfirmed_email = 4;
+  string created_at = 5;
+  string first_name = 6;
+  string last_name = 7;
+  string title = 8;
+  Company company = 9;
+  string invitation_accepted_at = 10;
+  string notes = 11;
+  string phone_country_code = 12;
+  string phone_number = 13;
+  string user_id = 14;
+  int32 user_level = 15;
+  string deactivated_at = 16;
+  int64 deactivator_id = 17;
+  string invitation_link = 18;
+  int32 role = 19;
+  int32 subscription_plan = 20;
+  string activation_token = 21;
+  string activated_at = 22;
+  repeated UserDepartment departments = 23;
+  string last_sign_in_at = 24;
+  int64 user_level_id = 25;
+  string user_level_name = 26;
+  UserIntegrationCustomData integration_custom_data = 27;
+}
+
+message UserDepartment{
+  int64 id = 1;
+  string name = 2;
+}
+
+message PaymentTermIntegrationCustomData{
+  string erp_id = 1;
+}
+
+message UserIntegrationCustomData{
+  bool is_sadia_admin = 1;
+}
