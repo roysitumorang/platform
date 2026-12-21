@@ -196,9 +196,17 @@ message Category{
   repeated string unit_of_measurements = 7;
   repeated string specs = 8;
   repeated Category sub_categories = 9;
-  repeated Category categories_path = 10;
+  // Deprecated: a category can have several paths, which this flat list
+  // cannot represent. Use category_paths.
+  repeated Category categories_path = 10 [deprecated = true];
   bool has_child = 11;
   int32 total_vendors = 12;
+  // Every path from a root category down to this category, one entry per path.
+  repeated CategoryPath category_paths = 13;
+}
+
+message CategoryPath{
+  repeated Category categories = 1;
 }
 
 message Location{
