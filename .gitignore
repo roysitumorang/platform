@@ -1,0 +1,17 @@
+.DS_Store
+.idea/
+vendor/
+
+
+
+## environment variable
+*.env
+build.sh
+
+## csv
+*.csv
+*.tar.gz
+
+## binary
+main
+app

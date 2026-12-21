@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package service;
+
+import "model.proto";
+
+option go_package = "./service/accountservice";
+
+service MasterService{
+  rpc GetMasterData(MasterDataFilter) returns (MasterDataResponse);
+}
+
+service AuthService{
+  rpc GetUserProfile(UserRequest) returns (UserResponse);
+}
+
+message MasterDataFilter{
+  string language = 1;
+  repeated string company_ids = 2;
+  repeated string category_ids = 3;
+  repeated string location_ids = 4;
+  repeated string department_ids = 5;
+  repeated string user_ids = 6;
+  repeated string payment_terms_ids = 7;
+  repeated string city_ids = 8;
+  bool include_documents = 9;
+}
+
+message MasterDataResponse{
+  Status status = 1;
+  map<int64,Company> companies = 2;
+  map<int64,Category> categories = 3;
+  map<int64,Location> locations = 4;
+  map<int64,Department> departments = 5;
+  map<int64,MapPaymentTerms> payment_terms = 6;
+  map<int64,User> users = 7;
+  map<int64,City> cities = 8;
+}
+
+message UserRequest{
+  string access_token = 1;
+  string refresh_token = 2;
+  string role = 3;
+}
+
+message UserResponse{
+  Status status = 1;
+  User user = 2;
+}
