@@ -1,16 +1,15 @@
 package util
 
 import (
+	"encoding/json/v2"
 	"errors"
-
-	"github.com/goccy/go-json"
-	"github.com/goccy/go-reflect"
+	"reflect"
 )
 
 // CopyStructValue copy identical struct value from source to dest
 // will return error if source and dest is not identical
 func CopyStructValue(source, dest any) error {
-	if reflect.ValueOf(dest).Kind() != reflect.Ptr {
+	if reflect.ValueOf(dest).Kind() != reflect.Pointer {
 		return errors.New("dest should be of pointer type")
 	}
 	data, err := json.Marshal(source)
